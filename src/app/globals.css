@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --font-sans: "Prompt", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+
+  /* Royal blue — the institutional voice of the site */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe7ff;
+  --color-brand-200: #bed3ff;
+  --color-brand-300: #92b4ff;
+  --color-brand-400: #5f8bfa;
+  --color-brand-500: #3a63ef;
+  --color-brand-600: #2445dc;
+  --color-brand-700: #1d34b4;
+  --color-brand-800: #1c2f8f;
+  --color-brand-900: #142161;
+  --color-brand-950: #0b1440;
+
+  /* Thai red — used sparingly, for emphasis only */
+  --color-accent-50: #fff1f2;
+  --color-accent-100: #ffe0e2;
+  --color-accent-200: #ffc7cb;
+  --color-accent-500: #d81f36;
+  --color-accent-600: #c8102e;
+  --color-accent-700: #a30c25;
+
+  /* Ceremonial gold — rules, dividers, small ornament */
+  --color-gold-400: #e3b448;
+  --color-gold-500: #d19b26;
+
+  --color-ink-500: #64748b;
+  --color-ink-700: #334155;
+  --color-ink-900: #0f172a;
+
+  --shadow-card: 0 1px 2px rgb(11 20 64 / 0.04), 0 8px 24px -12px rgb(11 20 64 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(11 20 64 / 0.06), 0 20px 40px -16px rgb(11 20 64 / 0.28);
+  --shadow-menu: 0 24px 48px -16px rgb(11 20 64 / 0.28);
+
+  --radius-card: 0.875rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    /* Height of the sticky header, read by scroll-padding and the hero. */
+    --header-h: 64px;
+    color-scheme: light;
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --header-h: 104px;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    /* Thai text sits taller than Latin — give it room to breathe. */
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-400);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand-600);
+    color: #fff;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Component utilities                                                */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 80rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* The gold hairline that sits under the blue masthead. */
+  .rule-gold {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold-500) 15%,
+      var(--color-gold-400) 50%,
+      var(--color-gold-500) 85%,
+      transparent
+    );
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s var(--ease-out-soft);
+  }
+
+  .link-underline:hover {
+    background-size: 100% 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Keyframes                                                          */
+/* ------------------------------------------------------------------ */
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(0, -1.5%, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+
+.animate-kenburns {
+  animation: kenburns 9s var(--ease-out-soft) forwards;
+}
